@@ -1,0 +1,58 @@
+# Skeleton compose showing how service names map to manage.sh.
+# The repo's real docker-compose.yml already matches these names
+# (db / backend / frontend) — this file is a minimal reference.
+#
+#   manage.sh var        -> service
+#   DB_SERVICE=db        -> db
+#   BACKEND_SERVICE=backend -> backend
+#   FRONTEND_SERVICE=frontend -> frontend
+
+services:
+  # --- Database: target of backup / rollback / seed / start health-check ---
+  db:
+    image: postgres:16-alpine
+    container_name: tor_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tor_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-tor_system}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # Bind mount matches the ./data/db directory that "setup" creates.
+      - ./data/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tor} -d ${POSTGRES_DB:-tor_system}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # --- Backend: runs migrations/seed on boot; used by seed to hash passwords ---
+  backend:
+    build: ./backend
+    container_name: tor_backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-tor}:${POSTGRES_PASSWORD:-tor_pass}@db:5432/${POSTGRES_DB:-tor_system}
+      JWT_SECRET: ${JWT_SECRET:-change_me_in_production}
+    ports:
+      - "${BACKEND_PORT:-4000}:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # --- Frontend: stopped during rollback to prevent active writes ---
+  frontend:
+    build: ./frontend
+    container_name: tor_frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+# Using a bind mount above (./data/db) instead of a named volume so the data
+# lives in the directory that "manage.sh setup" provisions.

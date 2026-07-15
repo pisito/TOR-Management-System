@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker --version)",
+      "Bash(npm install *)",
+      "Read(//tmp/**)",
+      "Bash(npm run *)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(npx tsc *)",
+      "Bash(echo \"TSC_EXIT:$?\")",
+      "Bash(NEXT_PUBLIC_API_URL=http://localhost:4000 npm run build)",
+      "Bash(docker compose *)",
+      "Bash(open -a Docker)",
+      "Bash(docker info *)",
+      "Bash(docker version *)",
+      "Bash(curl -s http://localhost:4000/health)",
+      "Bash(curl -s -o /dev/null -w \"GET / -> HTTP %{http_code}\\\\n\" http://localhost:3000/login)",
+      "Bash(curl -s -X POST http://localhost:4000/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"board@tor.local\",\"password\":\"board123\"}')",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(curl -s -H \"Origin: http://localhost:59914\" -X POST http://localhost:4000/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"sales@tor.local\",\"password\":\"sales123\"}' -D - -o /dev/null)",
+      "Bash(mkdir -p /Users/pisito/Documents/GitHub/TOR-System/docs/screenshots)",
+      "Bash(mkdir -p /tmp/shots)",
+      "Bash(npm init *)",
+      "Bash(node shot.js)",
+      "Bash(curl -s -X POST http://localhost:4000/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"sales@tor.local\",\"password\":\"sales123\"}')",
+      "Bash(curl -sf http://localhost:4000/health)",
+      "Bash(curl -s -X POST http://localhost:4000/api/error-reports -H 'Content-Type: application/json' -d '{\"message\":\"Login button did nothing on mobile Safari\",\"email\":\"tester@example.com\",\"page\":\"/login\"}')",
+      "Bash(curl -s -o /dev/null -w \"short-msg status: %{http_code}\\\\n\" -X POST http://localhost:4000/api/error-reports -H 'Content-Type: application/json' -d '{\"message\":\"hi\"}')",
+      "Bash(python3 -c 'import sys,json;d=json.load\\(sys.stdin\\);print\\(\"admin sees\",len\\(d[\"reports\"]\\),\"reports; first:\",d[\"reports\"][0][\"message\"] if d[\"reports\"] else None\\)')",
+      "Bash(curl -s http://localhost:4000/api/survey-template -D - -o /tmp/tmpl.md)",
+      "Bash(sed -n '1,20p' /tmp/tmpl.md)",
+      "Bash(python3 -)",
+      "Bash(python3 -m json.tool)",
+      "Bash(python3 -c 'import sys,json;d=json.load\\(sys.stdin\\);print\\(\"filledCount:\",d[\"filledCount\"]\\);print\\(\"warnings:\",d[\"warnings\"]\\);print\\(\"objectives:\",d[\"survey\"].get\\(\"objectives\"\\)\\);print\\(\"target_vendors:\",d[\"survey\"].get\\(\"target_vendors\"\\), type\\(d[\"survey\"].get\\(\"target_vendors\"\\)\\).__name__\\);print\\(\"legacy_status:\",d[\"survey\"].get\\(\"legacy_status\"\\)\\)')",
+      "Bash(python3 -c 'import sys,json;d=json.load\\(sys.stdin\\);v=d[\"survey\"].get\\(\"target_vendors\"\\);print\\(\"target_vendors:\",repr\\(v\\),type\\(v\\).__name__\\)')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4000/health)",
+      "Bash(npm view *)",
+      "Bash(npm ls *)",
+      "Bash(ADMIN_EMAIL=\"ops@tor.local\" ADMIN_PASSWORD=\"ops12345\" ./manage.sh seed)",
+      "Bash(ADMIN_EMAIL=\"ci@tor.local\" ADMIN_NAME=\"CI Admin\" ADMIN_PASSWORD=\"ci123456\" ./manage.sh seed)"
+    ]
+  }
+}
